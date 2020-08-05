@@ -4,7 +4,7 @@ Warning: examples have not been tested yet!  Should get to that in the next coup
 
 ## HASS Standard Triggers
 
-Here's a list of standard HASS triggers.  The names are constants that are defined in `homeassistant.const`; for example the name `EVENT_CALL_SERVICE` is defined to be `"call_service"`.
+Here's a list of standard HASS events.  The names are constants that are defined in `homeassistant.const`; for example the name `EVENT_CALL_SERVICE` is defined to be `"call_service"`.
 |Event name|What it means|
 |-----|--------------|
 |`EVENT_CALL_SERVICE`|A service is being called|
@@ -24,9 +24,9 @@ Here's a list of standard HASS triggers.  The names are constants that are defin
 |`EVENT_TIMER_OUT_OF_SYNC`|Time is out of sync|
 |`EVENT_TIME_CHANGED`|A 1 second heartbeat|
 
-Only a handful of these will typically be of interest.  The `EVENT_HOMEASSISTANT_START` and `EVENT_HOMEASSISTANT_STARTED` events happen before pyscript starts.  The startup `@time_trigger` (with no arguments) is actually triggered by the `EVENT_HOMEASSISTANT_STARTED` event.  Similarly, most components will be loaded and services will be registered during startup before `EVENT_HOMEASSISTANT_STARTED`, so those corresponding events won't occur after HASS is started.  The `EVENT_TIME_CHANGED` is just a 1 second heartbeat and you are better off using a periodic `@time_trigger`.
+Only a handful of these will typically be of interest.  The `EVENT_HOMEASSISTANT_START` and `EVENT_HOMEASSISTANT_STARTED` events happen before pyscript starts.  The startup `@time_trigger` (with no arguments) is actually triggered by the `EVENT_HOMEASSISTANT_STARTED` event.  Similarly, most components will be loaded and services will be registered during startup before `EVENT_HOMEASSISTANT_STARTED`, so those corresponding events won't occur after pyscript is started.  The `EVENT_TIME_CHANGED` is just a 1 second heartbeat and you are better off using a periodic `@time_trigger`.
 
-If you want to eavesdrop on service calls, you could have a trigger on `EVENT_CALL_SERVICE`.  The parameters are:
+If you want to eavesdrop on service calls, you could have a trigger on `EVENT_CALL_SERVICE`.  The event parameters are:
 * `domain`
 * `service`
 * `service_data`
