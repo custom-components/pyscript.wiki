@@ -1,5 +1,3 @@
-# Event Based Triggers
-
 Here's more detail on event triggers and some examples of using them.
 
 Warning: examples have not been tested yet!  Should get to that in the next couple of days.
