@@ -1,6 +1,8 @@
 Here's more detail on event triggers and some examples of using them.
 
-Warning: examples have not been tested yet!  Should get to that in the next couple of days.
+Pyscript now supports Jupyter frontends. There is a
+[Jupyter notebook tutorial](https://github.com/custom-components/pyscript/blob/master/jupyter/pyscript_tutorial.ipynb)
+that you can read, or you can download and run interactively in Jupyter notebook connected to your live HASS with pyscript.
 
 ## HASS Standard Triggers
 
@@ -85,6 +87,37 @@ def monitor_state_change(**kwargs):
 
 ## User Defined Events
 
-HASS allows user-defined events to be fired. They have a string name, and optional parameters. You can use `@event_trigger` in just the same way as the examples above.
+HASS allows user-defined events to be fired. They have a string name, and optional parameters. You can use `@event_trigger` in just the same way as the examples above. When you create your own trigger name, you should make sure it isn't the same as any of the built-in triggers.
 
-TODO: add some examples...
+Here's an example:
+```python
+@event_trigger("my_event")
+def got_my_event(**kwargs):
+    log.info(f"got my_event: kwargs={kwargs}")
+```
+You can fire the event and trigger the function with:
+```python
+event.fire("my_event", my_param1=100, fruit="apple")
+```
+This will produce this output:
+```
+got my_event: kwargs={'trigger_type': 'event', 'event_type': 'my_event', 'my_param1': 100, 'fruit': 'apple'}
+```
+You can see the function is called with the two event parameters, and also a handful of other parameters that tell the function the type of trigger and name of the event.
+
+Rather than use the catch-all **kwargs, you could explicitly specify the parameters. In this example we'll also add a trigger condition, so that the function only runs when my_param1 is between 50 and 150 (you could also include state variables in the condition if you want):
+```python
+@event_trigger("my_event", "50 <= my_param1 <= 150")
+def got_my_event(my_param1=None, fruit=None):
+    log.info(f"got my_event: my_param1={my_param1}, fruit={fruit}")
+```
+Now fire the event three times; you should see that only one of the events causes the function to run because of the addition condition:
+```pyton
+event.fire("my_event", my_param1=40, fruit="apple")
+event.fire("my_event", my_param1=110, fruit="orange")
+event.fire("my_event", my_param1=180, fruit="banana")
+```
+The output is:
+```
+got my_event: my_param1=110, fruit=orange
+```
