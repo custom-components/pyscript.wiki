@@ -39,8 +39,10 @@ are native, so they run at the same speed as real Python).  AppDaemon uses nativ
 will run faster.  Offsetting that is that pyscript runs inside HASS, but AppDaemon is a separate
 process, so all events and state changes have some IPC and context switch overheads.
 * Pyscript's interpreter doesn't implement all of Python - it doesn't (yet) support classes,
-`try/except`, `eval`, `with`, `yield` and generators.  AppDaemon is native Python, so the whole
+`try/except`, `with`, `yield` and generators.  AppDaemon is native Python, so the whole
 language is available.
+* Pyscript supports Jupyter frontends, which makes developing and testing code, functions, triggers
+and automations fully interactive.
 * AppDaemon has some clever testing features like accelerated time to debug your time trigger logic.
 I need to think about how to make pyscript script testing easier.
 * AppDaemon has a lot of other interesting features, including an admin dashboard showing detailed
