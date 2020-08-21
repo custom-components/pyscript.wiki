@@ -112,7 +112,7 @@ def got_my_event(my_param1=None, fruit=None):
     log.info(f"got my_event: my_param1={my_param1}, fruit={fruit}")
 ```
 Now fire the event three times; you should see that only one of the events causes the function to run because of the addition condition:
-```pyton
+```python
 event.fire("my_event", my_param1=40, fruit="apple")
 event.fire("my_event", my_param1=110, fruit="orange")
 event.fire("my_event", my_param1=180, fruit="banana")
