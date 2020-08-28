@@ -1,7 +1,7 @@
 Here's more detail on event triggers and some examples of using them.
 
 Pyscript now supports Jupyter frontends. There is a
-[Jupyter notebook tutorial](https://github.com/custom-components/pyscript/blob/master/jupyter/pyscript_tutorial.ipynb)
+[Jupyter notebook tutorial](https://github.com/craigbarratt/hass-pyscript-jupyter/blob/master/pyscript_tutorial.ipynb)
 that you can read, or you can download and run interactively in Jupyter notebook connected to your live HASS with pyscript.
 
 ## HASS Standard Triggers
