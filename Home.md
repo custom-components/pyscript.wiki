@@ -1,11 +1,15 @@
-# Welcome to the pyscript wiki!
+# Welcome to the Pyscript wiki!
 
-The goal is to add useful ideas and pointers
+The goal is to add useful ideas and pointers.
 
 ## Tutorials
 
 * [[Comparing Pyscript to AppDaemon]]
 * [[Event Based Triggers]]
 
-## Example pyscripts
+## Roadmap
+
+* [[Roadmap for Pyscript]]
+
+## Example Pyscripts
 * Add here
