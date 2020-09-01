@@ -8,12 +8,16 @@ Currently there is only a short list of allowed imports, for two reasons:
 
 ## Add more language features
 
-Add classes.
+Add classes, list/set/dict comprehensions.  Try/except/raise were recently added, but need more testing.
 
 ## Add @unique_task as decorator
 
-Add `@unique_task` as a decorator with the same arguments and features as `task.unique()`; see issue #1.
+Add `@unique_task` as a decorator with the same arguments and features as `task.unique()`; see [issue #1](https://github.com/custom-components/pyscript/issues/1).
 
 ## Allow @service to include a service name argument
 
 Currently `@service` doesn't take any arguments, and the service name is `pyscript.FUNC_NAME`, where `FUNC_NAME` is the function name. An optional argument could be used to specify any service name.
+
+## Add "startup" as a @time_trigger specification
+
+See [issue #7](https://github.com/custom-components/pyscript/issues/7).
