@@ -4,11 +4,12 @@ and actions with much less scaffolding, overhead and expertise than HASS interna
 [Python Scripts](https://www.home-assistant.io/integrations/python_script/) require, and with
 a lot more flexibility and richness than the builtin `yaml` automations, triggers and templates.
 
-Broadly, pyscript has a higher-level of abstraction than AppDaemon, meaning it has less details the
-user has to code or worry about.  There will be many cases where pyscript and AppDaemon are
-relatively similar in terms of user implementation complexity.  There will be cases where pyscript
-is simpler and easier.  There will be cases where AppDaemon can do things that pyscript cannot (at
-least not yet).  Please tell me about those latter cases since I'm happy to implement new features.
+Broadly, pyscript has a higher-level of abstraction than AppDaemon and it is more tightly coupled
+to HASS, meaning it has less details the user has to code or worry about.  There will be many
+cases where pyscript and AppDaemon are relatively similar in terms of user implementation complexity.
+There will be cases where pyscript is simpler and easier.  There will be cases where AppDaemon can
+do things that pyscript cannot (at least not yet).  Please tell me about those latter cases since
+I'm happy to implement new features.
 
 Here are a few more specific differences:
 * Pyscript allows state triggers to be full Python expressions involving multiple state variables;
@@ -35,14 +36,14 @@ documentation notes that the user needs more manual control and expertise to use
 * AppDaemon supports random duration time triggers, which I plan to add to pyscript.
 * Pyscript interprets the Python code, which is how it hides almost all the scaffolding and
 complexity, but long pieces of user code will run slower because it's an interpreter (all imports
-are native, so they run at the same speed as real Python).  AppDaemon uses native Python code, so it
+are native, so they run at the same speed as real Python, so you can always put longer portions of
+your code in a package that you then import).  AppDaemon uses native Python code, so it
 will run faster.  Offsetting that is that pyscript runs inside HASS, but AppDaemon is a separate
 process, so all events and state changes have some IPC and context switch overheads.
-* Pyscript's interpreter doesn't implement all of Python - it doesn't (yet) support classes,
-`try/except`, `with`, `yield` and generators.  AppDaemon is native Python, so the whole
-language is available.
+* Pyscript's interpreter implements all of Python, but it doesn't (yet) support `with`,
+`yield` and generators.  AppDaemon is native Python, so the whole language is available.
 * Pyscript supports Jupyter frontends, which makes developing and testing code, functions, triggers
-and automations fully interactive.
+and automations fully interactive, which greatly accelerates development and debugging time.
 * AppDaemon has some clever testing features like accelerated time to debug your time trigger logic.
 I need to think about how to make pyscript script testing easier.
 * AppDaemon has a lot of other interesting features, including an admin dashboard showing detailed
