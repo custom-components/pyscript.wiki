@@ -2,6 +2,8 @@ A simple State Trigger that fires when the state of group.device_trackers switch
 
 It then sends a message to the log.
 
+The state trigger can be used to trigger when doors open or people leave. It could also be used to trigger when a thermostat turns on/off to check if windows are all closed.
+
 ```python
 @state_trigger("group.device_trackers == 'not_home'")
 def state_trigger():
