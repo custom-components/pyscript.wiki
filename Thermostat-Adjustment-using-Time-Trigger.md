@@ -4,6 +4,8 @@ I have this split into two separate script files, day and night, with the day on
 
 This checks a binary sensor ([Workday](https://www.home-assistant.io/integrations/workday/)) and then gets the forecast temperature by checking [Dark Sky](https://www.home-assistant.io/integrations/darksky/) (which I'll have to switch off when they go dark). It sets two variables (hightemp/lowtemp) and then calls the [Climate](https://www.home-assistant.io/integrations/climate/) set_temperature function to set the high/low temp on my thermostat (which just stays in auto mode all the time).
 
+Temps are in Fahrenheit so would need to be converted for those in civilized countries.
+
 ```python
 """
 Thermostat day script
