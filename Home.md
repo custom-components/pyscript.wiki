@@ -12,4 +12,8 @@ The goal is to add useful ideas and pointers.
 * [[Roadmap for Pyscript]]
 
 ## Example Pyscripts
-* Add here
+* [Time Trigger Example](https://github.com/custom-components/pyscript/wiki/Time-Trigger-Example)
+* [Simple Service Example](https://github.com/custom-components/pyscript/wiki/Simple-Service-Example)
+* [State Trigger Example](https://github.com/custom-components/pyscript/wiki/State-Trigger-Example)
+* [Thermostat Adjust using Time Trigger and Sensors](https://github.com/custom-components/pyscript/wiki/Thermostat-Adjustment-using-Time-Trigger)
+* [Thermostat Adjust using Occupancy](https://github.com/custom-components/pyscript/wiki/Thermostat-adjustment-using-Occupancy)
