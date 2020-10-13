@@ -11,6 +11,9 @@ Adjusts the setpoint of your `climate` device based on a custom temperature sens
 
 Many thermostats are not positioned in an ideal location to sense the temperature of the rooms you care about. This adjusts the setpoint according to that measured temperature and its difference from the temperature measured at the Thermostat.
 
+# [candle_light](https://gist.github.com/dlashua/702cba39c0e6ab2d5cfdd86fcf950f70)
+Exposes a Service to use in a Home Assistant Automation or Script to start a candle light effect on a bulb.
+
 # [occupancy_manager](https://github.com/dlashua/pyscript-occupancy_manager)
 Uses a variety of input sensors (motion sensors, door sensors, device power sensors, etc) as well as event triggers (a light turning on, a door opening, etc) to determine if a room is occupied.
 
