@@ -1,4 +1,5 @@
-# State Trigger
+# Triggers
+## State Trigger
 
 In Home Assistant:
 ```yaml
@@ -19,7 +20,7 @@ def turn_on():
   homeassistant.turn_on(entity_id='switch.test')
 ```
 
-# State Trigger with "from"
+## State Trigger with "from"
 
 In Home Assistant:
 ```yaml
@@ -42,7 +43,7 @@ def turn_on():
 ```
 
 
-# State Trigger without "to" or "from"
+## State Trigger without "to" or "from"
 
 In Home Assistant:
 ```yaml
@@ -63,7 +64,7 @@ def turn_on():
 ```
 
 
-# Template Trigger
+## Template Trigger
 
 In Home Assistant:
 ```yaml
@@ -79,6 +80,32 @@ In Home Assistant:
 In Pyscript:
 ```python
 @state_trigger('binary_sensor.test == "on"')
+def turn_on():
+  homeassistant.turn_on(entity_id='switch.test')
+```
+
+# Conditions
+## Template Condition
+
+In Home Assistant:
+```yaml
+- alias: some automation
+  trigger:
+    platform: state
+    entity_id: binary_sensor.test
+    to: "on"
+  condition:
+    condition: template
+    value_template: "{{ is_state('input_boolean.test', 'on') }}"
+  action:
+    - service: homeassistant.turn_on
+      entity_id: switch.test
+```
+
+In Pyscript:
+```python
+@state_trigger('binary_sensor.test == "on"')
+@state_active('input_boolean.test == "on"')
 def turn_on():
   homeassistant.turn_on(entity_id='switch.test')
 ```
