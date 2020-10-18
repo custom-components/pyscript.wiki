@@ -41,9 +41,9 @@ registered_triggers = []
 # First, we define a function that makes more functions.
 def make_motion_light(config):
 
-    # this is the code you wrote, with a few changes to allow
-    # for substituting in the variables you have in your YAML
-    # compare it line by line with your original code
+    # this is the original code modified to 
+    # substituting in the variables from YAML.
+    # compare it line by line with the original code
 
     # replace the hardcoded entity ID with the value from config
     @state_trigger(f"{config['motion_id']} == 'on'")
@@ -57,12 +57,11 @@ def make_motion_light(config):
         # use the longer form to get the state
         if state.get(config['light_id']) != "on":
 
-            # substitue in the value from config
+            # substitute in the value from config
             light.turn_on(entity_id=config['light_id'])
 
-        # build an entity_id from "room" and use long form state.get
-        # to get the state of it    
-        task.sleep(float(state.get(f"input_number.{config['room']}")))
+        # substitute from config    
+        task.sleep(float(state.get(config['time_id'])))
 
         # substitute from config
         light.turn_off(entity_id=config['light_id'])
