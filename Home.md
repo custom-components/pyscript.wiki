@@ -7,6 +7,7 @@ The goal is to add useful ideas and pointers.
 * [[Comparing Pyscript to AppDaemon]]
 * [[Comparing Pyscript to Home Assistant Automations]]
 * [[Event Based Triggers]]
+* [[Writing An App in Pyscript]]
 
 ## Roadmap
 
