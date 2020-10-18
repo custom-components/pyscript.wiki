@@ -73,8 +73,13 @@ def make_motion_light(config):
     registered_triggers.append(motion_light)
 
 
-# now we need some code that runs at startup and processes the YAML configuration
+# now we need some code that runs at startup and processes the YAML configuration.
 # I've written a function for this that you can paste anywhere.
+# It takes two parameters.
+#
+# 1) The YAML key for this app directly under the "apps" key.
+#
+# 2) The function to call that will create another function for each specific app
 def load_apps(app_name, factory):
     if "apps" not in pyscript.config:
         return
