@@ -291,3 +291,5 @@ def alert_startup():
         "message_more": "This dishwasher has been done for {alert_time} minutes. I have told you {alert_count} times already. Please empty it."
     })
 ```
+
+You can see an even more complete version of `alert` [written as an app](https://github.com/dlashua/pyscript-alert).
