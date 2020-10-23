@@ -1,3 +1,7 @@
+# [alert](https://github.com/dlashua/pyscript-alert)
+
+A replacement for built-in Home Assistant Alerts. It provides more features than the native integration, is easier to configure complex scenarios, and the alert status will be maintained through a Home Assistant restart.
+
 # [calc_conditional_avg](https://github.com/dlashua/pyscript-calc_conditional_avg)
 
 Calculates an average, conditionally.
