@@ -11,5 +11,5 @@ def render_template(template, **kwargs):
 
 def say_weather():
     message = render_template("Hello! It is {{ states('weather.home') }}!")
-    tts.google_translate.say(message=message)
+    tts.google_translate_say(message=message)
 ```
