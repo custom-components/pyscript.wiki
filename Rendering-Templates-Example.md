@@ -13,3 +13,11 @@ def say_weather():
     message = render_template("Hello! It is {{ states('weather.home') }}!")
     tts.google_translate_say(message=message)
 ```
+
+While there may be cases where rendering a Home Assistant Template is exactly what you need, keep in mind that, effectively, `pyscript` **IS** a template language of because of its syntax. The above `say_weather()` function could be written like this:
+
+```python
+def say_weather():
+    message = f"Hello! It is {weather.home}!"
+    tts.google_translate_say(message=message)
+```
