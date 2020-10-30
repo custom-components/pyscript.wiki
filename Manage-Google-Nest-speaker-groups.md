@@ -127,15 +127,6 @@ def buildSpeakerGroup(config):
 
     ### Helper functions ###
 
-    # builds string for the monitorGroupVolume @state_trigger
-    def buildMonitorGroupVolumeTrigger():
-        stateTrigger = []
-
-        for speaker, volumes in speakers.items():
-            stateTrigger.append(f'{speaker}.volume_level')
-
-        return ' or '.join(stateTrigger)
-
     def setMusicVolume(nightMode=False):
         for speaker, volumes in speakers.items():
             volOverride = volumes['volumeOverride']
