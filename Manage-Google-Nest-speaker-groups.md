@@ -76,7 +76,6 @@ def buildSpeakerGroup(config):
         task.sleep(0.65)
         setSpeakingVolume()
 
-    ### end day mode ###
 
     ### Night mode versions ###
 
@@ -92,7 +91,6 @@ def buildSpeakerGroup(config):
         task.sleep(0.65)
         setSpeakingVolume(nightMode=True)
 
-    ### end night mode ###
 
     ### Time triggers ###
 
@@ -108,7 +106,6 @@ def buildSpeakerGroup(config):
     def setGroupNightSpeakingVolume():
         setSpeakingVolume(nightMode=True)
 
-    ### end time triggers ###
 
     ### Pièce de résistance ###
 
@@ -123,7 +120,6 @@ def buildSpeakerGroup(config):
             volume = state.get(f'{speaker}.volume_level')
             volumes['volumeOverride'] = round(volume, 2)
 
-    ### end of pièce de résistance ###
 
     ### Helper functions ###
 
@@ -142,7 +138,6 @@ def buildSpeakerGroup(config):
 
             media_player.volume_set(entity_id=speaker, volume_level=volume)
 
-    ### end Helper functions ###
 
     # register to global scope
     registered_triggers.append([
