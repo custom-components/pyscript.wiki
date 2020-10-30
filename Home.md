@@ -20,6 +20,6 @@ The goal is to add useful ideas and pointers.
 * [Thermostat Adjust using Time Trigger and Sensors](https://github.com/custom-components/pyscript/wiki/Thermostat-Adjustment-using-Time-Trigger)
 * [Thermostat Adjust using Occupancy](https://github.com/custom-components/pyscript/wiki/Thermostat-adjustment-using-Occupancy)
 * [[Rendering Templates Example]]
-* [Manage Google Nest Speaker Groups](https://github.com/custom-components/pyscript/wiki/Manage-Nest-speaker-group-volumes)
+* [Manage Google Nest Speaker Groups](https://github.com/custom-components/pyscript/wiki/Manage-Google-Nest-speaker-groups)
 
 ## [Installable Apps](Installable-Apps)
