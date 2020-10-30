@@ -117,11 +117,11 @@ def buildSpeakerGroup(config):
     @state_active(f'{group} == "playing"')
     @state_trigger(f'{group}.volume_level')
     def monitorGroupVolume():
-        task.sleep(1)  # just hold on a sec
+        task.sleep(0.75)  # just hold on
 
         for speaker, volumes in speakers.items():
-            volume = round(state.get(f'{speaker}.volume_level'), 2)
-            volumes['volumeOverride'] = volume
+            volume = state.get(f'{speaker}.volume_level')
+            volumes['volumeOverride'] = round(volume, 2)
 
     ### end of pièce de résistance ###
 
