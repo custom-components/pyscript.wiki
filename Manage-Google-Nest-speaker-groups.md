@@ -139,7 +139,7 @@ def buildSpeakerGroup(config):
     def setMusicVolume(nightMode=False):
         for speaker, volumes in speakers.items():
             volOverride = volumes['volumeOverride']
-            musicVol = volumes['musicVolume'] if volOverride is None else volOverride
+            musicVol = volumes['musicVolume'] if volOverride is 'None' else volOverride
             volume = musicVol if not nightMode else musicVol - 0.07 # -7 music volume when in night mode: arbitrary
 
             media_player.volume_set(entity_id=speaker, volume_level=volume)
