@@ -101,7 +101,7 @@ def buildSpeakerGroup(config):
         speakers = config.get('speakers')
 
     # Change group speaker volumes to night mode
-    @state_active(f'{group} != playing')
+    @state_active(f'{group} != "playing"')
     @time_trigger(f'once({startNightMode})')
     def setGroupNightSpeakingVolume():
         setSpeakingVolume(nightMode=True)
