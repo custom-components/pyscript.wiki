@@ -51,7 +51,7 @@ In Pyscript:
 ```python
 @state_trigger('binary_sensor.test == "on" and binary_sensor.test.old == "off"')
 def turn_on():
-  homeassistant.turn_on(entity_id='switch.test')
+  switch.test.turn_on()
 ```
 
 
@@ -70,9 +70,9 @@ In Home Assistant:
 
 In Pyscript:
 ```python
-@state_trigger('True or binary_sensor.test')
+@state_trigger('binary_sensor.test')
 def turn_on():
-  homeassistant.turn_on(entity_id='switch.test')
+  switch.test.turn_on()
 ```
 
 
@@ -93,7 +93,7 @@ In Pyscript:
 ```python
 @state_trigger('binary_sensor.test == "on"')
 def turn_on():
-  homeassistant.turn_on(entity_id='switch.test')
+  switch.test.turn_on()
 ```
 
 # Conditions
@@ -119,7 +119,7 @@ In Pyscript:
 @state_trigger('binary_sensor.test == "on"')
 @state_active('input_boolean.test == "on"')
 def turn_on():
-  homeassistant.turn_on(entity_id='switch.test')
+  switch.test.turn_on()
 ```
 
 # Full Examples
