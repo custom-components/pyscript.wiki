@@ -1,15 +1,3 @@
-# Content
-
-* Triggers
-  * State Trigger
-  * State Trigger with "from"
-  * State Trigger without "to" or "from"
-  * Template Trigger
-* Conditions
-  * Template Condition
-* Full Examples
-  * Alert Replacement
-
 # Triggers
 ## State Trigger
 
@@ -29,7 +17,7 @@ In Pyscript:
 ```python
 @state_trigger('binary_sensor.test == "on"')
 def turn_on():
-  homeassistant.turn_on(entity_id='switch.test')
+  switch.test.turn_on()
 ```
 
 ## State Trigger with "from"
