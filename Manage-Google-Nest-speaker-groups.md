@@ -12,17 +12,17 @@ Hope this helps someone get more familiar with this awesome tool!
 ```yaml
 pyscript:
   apps:
-  speaker_group_manager:
-    - group: media_player.downstairs_group
-      speakers: # the speakers in the group
-        media_player.living_room_speaker:
-          volumeOverride: None # this is here so we can write a little less code in the script ;)
-          musicVolume: 0.25 # default volume for media
-          speakingVolume: 0.50 # default volume for the Assistant
-        media_player.kitchen_speaker:
-          volumeOverride: None
-          musicVolume: 0.30
-          speakingVolume: 0.50
+    speaker_group_manager:
+      - group: media_player.downstairs_group
+        speakers: # the speakers in the group
+          media_player.living_room_speaker:
+            volumeOverride: None # this is here so we can write a little less code in the script ;)
+            musicVolume: 0.25 # default volume for media
+            speakingVolume: 0.50 # default volume for the Assistant
+          media_player.kitchen_speaker:
+            volumeOverride: None
+            musicVolume: 0.30
+            speakingVolume: 0.50
 ```
 
 ### `pyscript/apps/speaker_group_manager.py`
