@@ -21,5 +21,6 @@ The goal is to add useful ideas and pointers.
 * [Thermostat Adjust using Occupancy](https://github.com/custom-components/pyscript/wiki/Thermostat-adjustment-using-Occupancy)
 * [[Rendering Templates Example]]
 * [Manage Google Nest Speaker Groups](https://github.com/custom-components/pyscript/wiki/Manage-Google-Nest-speaker-groups)
+* ["Making Home Assistant's Presence Detection not so Binary" Remix](https://github.com/custom-components/pyscript/wiki/%22Making-Home-Assistant's-Presence-Detection-not-so-Binary%22-Remix)
 
 ## [Installable Apps](Installable-Apps)
