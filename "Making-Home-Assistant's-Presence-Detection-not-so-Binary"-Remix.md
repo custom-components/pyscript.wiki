@@ -1,5 +1,7 @@
 This is a `pyscript` implementation of this Node-RED flow for presence detection: [Making Home Assistant's Presence Detection not so Binary (Node-RED version)](https://bonani.tech/making-home-assistants-presence-detection-not-so-binary-node-red-version/).
 
+Only prerequisite is that you create an `input_select` in HA called `input_select.{person_name}_home_status` (i.e. `input_select.tony_stark_home_status`) to hold onto the person's status.
+
 ### `configuration.yaml`
 
 ```yaml
