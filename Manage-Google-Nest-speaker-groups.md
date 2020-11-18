@@ -59,8 +59,8 @@ def buildSpeakerGroup(config):
     speakers = config.get('speakers')
 
     ### conditionals used in the @state_triggers ##
-    useMusicVol = f'{group} == "playing" and {group}.old != "playing"'
-    useSpeakingVol = f'{group} != "playing" and {group}.old == "playing"'
+    useMusicVol = f'{group} == "playing"'
+    useSpeakingVol = f'{group} != "playing"'
 
     ### Day mode versions ###
 
@@ -72,9 +72,7 @@ def buildSpeakerGroup(config):
     @time_active(dayMode)
     @state_trigger(useSpeakingVol)
     def restoreGroupSpeakingVolume():
-        # Spotify changes to 'paused' between songs; wait to alter volume
-        task.sleep(0.65)
-        setSpeakingVolume()
+        handleSpeakingVolume()
 
 
     ### Night mode versions ###
@@ -87,9 +85,7 @@ def buildSpeakerGroup(config):
     @time_active(nightMode)
     @state_trigger(useSpeakingVol)
     def restoreGroupNightSpeakingVolume():
-        # Spotify changes to 'paused' between songs; wait to alter volume
-        task.sleep(0.65)
-        setSpeakingVolume(nightMode=True)
+        handleSpeakingVolume(nightMode=True)
 
 
     ### Time triggers ###
@@ -114,8 +110,6 @@ def buildSpeakerGroup(config):
     @state_active(f'{group} == "playing"')
     @state_trigger(f'{group}.volume_level')
     def monitorGroupVolume():
-        task.sleep(0.75)  # just hold on
-
         for speaker, volumes in speakers.items():
             volume = state.get(f'{speaker}.volume_level')
             volumes['volumeOverride'] = round(volume, 2)
@@ -139,6 +133,22 @@ def buildSpeakerGroup(config):
 
             media_player.volume_set(entity_id=speaker, volume_level=volume)
 
+    def handleSpeakingVolume(nightMode=False):
+        spotifyDelay = 0.85
+
+        # sometimes the speakers become 'unavailable' while playing
+        if state.get(group) != 'unavailable':
+            # Spotify changes to 'paused' between songs; wait to alter volume
+            if (state.getattr(group)).get('app_name') == 'Spotify':
+                waitUntilPlaying = task.wait_until(
+                    state_trigger=(f'{group} == "playing"'),
+                    timeout=spotifyDelay
+                )
+
+                if waitUntilPlaying['trigger_type'] == 'timeout':
+                    setSpeakingVolume(nightMode)
+            else:
+                setSpeakingVolume(nightMode)
 
     # register to global scope
     registered_triggers.append([
