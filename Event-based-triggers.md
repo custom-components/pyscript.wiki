@@ -42,24 +42,24 @@ def monitor_service_events(domain=None, service=None, service_data=None):
     log.info(f"{domain}.{service} called with service_data={service_data}")
 ```
 
-Trigger conditions can be added using a Python string expression in the 2nd argument.  For example, to only trigger when `domain` is `lights`:
+Trigger conditions can be added using a Python string expression in the 2nd argument.  For example, to only trigger when `domain` is `light`:
 ```python
-@event_trigger("call_service", "domain == 'lights'") 
+@event_trigger("call_service", "domain == 'light'") 
 def monitor_lights_service_events(service=None, service_data=None):
-    log.info(f"lights.{service} called with service_data={service_data}")
+    log.info(f"light.{service} called with service_data={service_data}")
 ```
-In this example the `domain` function argument was removed since it will always be `lights`, and the event name was replaced by its value instead of importing it (although best practices would be to import and use the constant name).
+In this example the `domain` function argument was removed since it will always be `light`, and the event name was replaced by its value instead of importing it (although best practices would be to import and use the constant name).
 
 You could also trigger on state change events.  However, it's much better and more efficient to use `@state_trigger` instead.  But if you want to see some or all state changes (rather than specific ones) you could trigger on `EVENT_STATE_CHANGED`.  The parameters are:
 * `entity_id` - the string name of the state variable
 * `new_state` - the new value and attributes
 * `old_state` - the old value and attributes
 
-Here's an example that triggers on all state changes for state variables whose names starts with `"lights."`:
+Here's an example that triggers on all state changes for state variables whose names starts with `"light."`:
 ```python
 from homeassistant.const import EVENT_STATE_CHANGED
 
-@event_trigger(EVENT_STATE_CHANGED, "entity_id.startswith('lights.')") 
+@event_trigger(EVENT_STATE_CHANGED, "entity_id.startswith('light.')") 
 def monitor_state_change(entity_id=None, new_state=None, old_state=None):
     log.info(f"entity {entity_id} changed from {old_state} to {new_state}")
 ```
@@ -67,7 +67,7 @@ If you run this test you will see that `old_state` and `new_state` are objects. 
 ```python
 from homeassistant.const import EVENT_STATE_CHANGED
 
-@event_trigger(EVENT_STATE_CHANGED, "entity_id.startswith('lights.')") 
+@event_trigger(EVENT_STATE_CHANGED, "entity_id.startswith('light.')") 
 def monitor_state_change(entity_id=None, new_state=None, old_state=None):
     old_value = old_state.state if old_state else None
     log.info(f"entity {entity_id} changed from {old_value} to {new_state.state} and attributes are now {new_state.attributes}")
