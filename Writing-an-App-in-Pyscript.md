@@ -29,7 +29,7 @@ pyscript:
         time_id: input_number.room1
       - motion_id: binary_sensor.room2
         light_id: light.room2
-        time_id: input_number.room1
+        time_id: input_number.room2
 ```
 
 # Converted code to turn this in to an App, with comments!
